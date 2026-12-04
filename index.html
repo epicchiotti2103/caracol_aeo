@@ -154,6 +154,28 @@
   }
   </script>
 
+  <!-- Schema.org: VideoObject (vídeo institucional, seção #video) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": "https://www.aeobr.com.br/#video-institucional",
+    "name": "Caracol AEO: sua marca nas respostas das IAs",
+    "description": "Vídeo institucional da Caracol AEO: o que é AEO e como a Caracol audita o site, testa as perguntas do seu mercado nas IAs e entrega um plano para a sua marca ser citada.",
+    "thumbnailUrl": "https://www.aeobr.com.br/video/caracol-aeo-institucional-capa-16x9.jpg",
+    "contentUrl": "https://www.aeobr.com.br/video/caracol-aeo-institucional-16x9.mp4",
+    "encodingFormat": "video/mp4",
+    "uploadDate": "2026-12-03",
+    "duration": "PT45S",
+    "inLanguage": "pt-BR",
+    "width": 1920,
+    "height": 1080,
+    "isPartOf": { "@id": "https://www.aeobr.com.br/#webpage" },
+    "publisher": { "@id": "https://www.aeobr.com.br/#organization" },
+    "transcript": "O vídeo mostra que, quando alguém pergunta ao ChatGPT, ao Gemini ou ao Perplexity, a resposta cita algumas marcas e ignora outras, e que fazer a sua marca ser citada tem nome: AEO. Em seguida, o trabalho da Caracol AEO em três etapas: auditoria do site, teste das perguntas do seu mercado em cada IA (citada, só como fonte ou não aparece) e um plano de correções priorizadas por impacto, que você executa ou a Caracol executa. No fim, respostas reais de 2 de dezembro de 2026 em que o ChatGPT e o Gemini citam a Caracol AEO entre as ferramentas de AEO no Brasil, e o Gemini cita o estudo da Caracol AEO sobre GEO em português. As respostas das IAs mudam com o tempo."
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -273,6 +295,18 @@
     .sd{font-size:17px;color:var(--t2);max-width:580px;line-height:1.65}
     .shc{text-align:center;margin-bottom:64px}
     .shc .sd{margin:0 auto}
+
+    /* ===== VÍDEO INSTITUCIONAL (sem autoplay; o resumo abaixo é o que as IAs leem) ===== */
+    .vid{padding-top:72px}
+    .vid-fig{max-width:960px;margin:44px auto 0}
+    .vid-fig video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--bdr);border-radius:var(--r-xl);box-shadow:0 30px 80px -30px rgba(255,87,34,.25)}
+    .vid-fig figcaption{max-width:760px;margin:20px auto 0;font-size:15px;color:var(--t2);line-height:1.7;text-align:center}
+    .vid-sum summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--t3);padding:8px 16px;border:1px solid var(--bdr);border-radius:100px;transition:color .2s,border-color .2s}
+    .vid-sum summary::-webkit-details-marker{display:none}
+    .vid-sum summary::after{content:'▸';transition:transform .2s}
+    .vid-sum[open] summary::after{transform:rotate(90deg)}
+    .vid-sum summary:hover,.vid-sum summary:focus-visible{color:var(--t1);border-color:var(--bdr-h)}
+    .vid-sum p{margin-top:16px;text-align:left}
 
     /* ===== PROBLEM (chat) ===== */
     .ps{background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)}
@@ -581,6 +615,20 @@
       <div class="proof-item reveal rd3"><div class="proof-number">0<span class="a">→</span><span class="count" data-target="100">100</span></div><div class="proof-label">Score AEO</div></div>
     </div>
   </div>
+
+  <!-- VÍDEO INSTITUCIONAL (03/12): 45 s, sem autoplay porque a música faz parte do vídeo. O resumo em texto existe porque as IAs não assistem vídeo. -->
+  <section class="vid" id="video">
+    <div class="container">
+      <div class="shc reveal"><div class="sl">Em 45 segundos</div><h2 class="st">Sua marca nas respostas das IAs</h2></div>
+      <figure class="vid-fig reveal">
+        <video controls playsinline preload="metadata" poster="video/caracol-aeo-institucional-capa-16x9.jpg" width="1920" height="1080" aria-describedby="video-resumo">
+          <source src="video/caracol-aeo-institucional-16x9.mp4" type="video/mp4">
+          <a href="video/caracol-aeo-institucional-16x9.mp4">Assista ao vídeo da Caracol AEO (MP4, 45 s)</a>
+        </video>
+        <figcaption><details class="vid-sum"><summary>Ler o resumo do vídeo</summary><p id="video-resumo">O vídeo mostra que, quando alguém pergunta ao ChatGPT, ao Gemini ou ao Perplexity, a resposta cita algumas marcas e ignora outras, e que fazer a sua marca ser citada tem nome: AEO. Em seguida, o trabalho da Caracol AEO em três etapas: auditoria do site, teste das perguntas do seu mercado em cada IA (citada, só como fonte ou não aparece) e um plano de correções priorizadas por impacto, que você executa ou a Caracol executa. No fim, respostas reais de 2 de dezembro de 2026 em que o ChatGPT e o Gemini citam a Caracol AEO entre as ferramentas de AEO no Brasil, e o Gemini cita o estudo da Caracol AEO sobre GEO em português. As respostas das IAs mudam com o tempo.</p></details></figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- PROBLEM -->
 <section class="ps" id="problema">
