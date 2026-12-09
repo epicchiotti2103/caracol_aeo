@@ -343,6 +343,7 @@ async function sendLead(e) {
     document.getElementById("leadErr").style.display = "none";
     document.querySelector("#lockedRecs").classList.remove("blur");
     document.getElementById("gate").style.display = "none";
+    caracolLeadPb();
     gtag("event", "generate_lead", Object.assign({ source: "auditoria-instantanea", score: lastResult ? lastResult.score : null }, leadCtx()));
   } catch (ex) {
     const errEl = document.getElementById("leadErr");
@@ -355,5 +356,9 @@ async function sendLead(e) {
 }
 </script>
 <script src="/js/webmcp.js" defer></script>
+<script>
+// Pedido de diagnostico = conversao "cadastro" no tracker (1x por clique; txid sem dado pessoal)
+function caracolLeadPb(){try{var c=localStorage.getItem("caracol_cid");if(!c)return;var k="caracol_lead_pb_"+c;if(localStorage.getItem(k))return;fetch("https://trk.aeobr.com.br/postback?goal=cadastro&offer=caracol-aeo&cid="+encodeURIComponent(c)+"&txid=lead-"+encodeURIComponent(c),{method:"POST",mode:"no-cors",keepalive:true}).catch(function(){});localStorage.setItem(k,"1")}catch(_){}}
+</script>
 </body>
 </html>
