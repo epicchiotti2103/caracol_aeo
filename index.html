@@ -407,6 +407,8 @@
     .fsub{width:100%;padding:15px;background:var(--orange);color:#fff;border-radius:var(--r-sm);font-weight:600;font-size:15px;cursor:pointer;transition:all .25s var(--ease);margin-top:6px}
     .fsub:hover{transform:scale(1.015);box-shadow:0 8px 28px var(--orange-strong)}
     .fn{font-size:12px;color:var(--t4);margin-top:12px;text-align:center}
+    .fck{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;color:var(--t3,#a0a0b5);margin:4px 0 10px;text-align:left;cursor:pointer}.fck input{margin-top:3px;flex:none;width:15px;height:15px;accent-color:var(--orange)}.fck a{color:inherit;text-decoration:underline}
+    #ckb{position:fixed;left:16px;right:16px;bottom:16px;z-index:500;max-width:720px;margin:0 auto;background:#111118;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;display:none;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:#d8d8e2;box-shadow:0 10px 30px rgba(0,0,0,.4)}#ckb p{flex:1 1 320px;margin:0;line-height:1.5}#ckb a{color:inherit;text-decoration:underline}#ckb button{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff}#ckb button.ok{background:var(--orange);border-color:var(--orange)}
 
     /* ===== PRICING ===== */
     .prg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
@@ -516,6 +518,8 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  (function(){var c=null;try{c=localStorage.getItem('aeo_cookies')}catch(_){}
+    gtag('consent','default',{analytics_storage:c==='sim'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});})();
   gtag('js', new Date());
   gtag('config', 'G-4282EKRBJD');
 </script>
@@ -785,6 +789,7 @@
             <div class="fg"><label for="em">E-mail</label><input type="email" id="em" name="email" placeholder="nome@empresa.com.br" required autocomplete="email"></div>
             <div class="fg"><label for="ws">Site da empresa</label><input type="text" id="ws" name="site" placeholder="https://suaempresa.com.br" required></div>
             <div class="cf-turnstile" data-sitekey="0x4AAAAAACt1vAwgGfkyFXos" data-theme="dark" data-language="pt-br" style="margin-bottom:10px"></div>
+            <label class="fck"><input type="checkbox" id="ok" name="consentimento" required> <span>Li e aceito os <a href="/termos.html" target="_blank" rel="noopener">Termos de Uso</a> e autorizo o uso do meu nome, e-mail e site para gerar e enviar o diagnóstico, conforme a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
             <button type="submit" class="fsub">Gerar Diagnóstico Gratuito →</button>
             <p class="fn">Sem spam. Sem cartão de crédito. Relatório em até 24h.</p>
           </form>
@@ -1114,5 +1119,10 @@
     })();
   </script>
 <script src="/js/webmcp.js" defer></script>
+<div id="ckb" role="dialog" aria-label="Aviso de cookies"><p>Usamos cookies para medir o uso do site e melhorar a experiência. Você pode aceitar ou recusar. Saiba mais na <a href="/privacidade.html">Política de Privacidade</a>.</p><button type="button" id="ckn">Recusar</button><button type="button" class="ok" id="cks">Aceitar</button></div>
+<script>(function(){var b=document.getElementById('ckb');var c=null;try{c=localStorage.getItem('aeo_cookies')}catch(_){}
+if(!c)b.style.display='flex';function f(v){try{localStorage.setItem('aeo_cookies',v)}catch(_){}
+if(v==='sim')try{gtag('consent','update',{analytics_storage:'granted'})}catch(_){}b.style.display='none'}
+document.getElementById('cks').onclick=function(){f('sim')};document.getElementById('ckn').onclick=function(){f('nao')};})();</script>
 </body>
 </html>
