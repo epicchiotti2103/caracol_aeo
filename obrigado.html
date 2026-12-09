@@ -174,8 +174,11 @@
         detailed:    "https://trk.aeobr.com.br/postback?goal=nova-meta-2&offer=caracol-aeo&cid=" + encodeURIComponent(cid),
         competitive: "https://trk.aeobr.com.br/postback?goal=nova-meta-3&offer=caracol-aeo&cid=" + encodeURIComponent(cid)
       };
-      const url = URLS[tier];
+      let url = URLS[tier];
       if (!url) return;
+      // txid = id do pagamento: o tracker deduplica repeticoes (F5, reabrir a
+      // pagina em outro navegador) e nao avisa a fonte de trafego duas vezes.
+      if (paymentId) url += "&txid=" + encodeURIComponent(paymentId);
 
       // Endpoint exige POST; mode:no-cors + keepalive permite fire-and-forget
       fetch(url, { method: "POST", mode: "no-cors", keepalive: true }).catch(function(){});
